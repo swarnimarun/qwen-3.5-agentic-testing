@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.26.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qwen3-local-gguf"
+version = "0.1.0"
+description = "Local Qwen3 GGUF runner and OpenAI-compatible tool server."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "llama-cpp-python @ git+https://github.com/abetlen/llama-cpp-python.git@refs/pull/2132/head",
+  "huggingface-hub>=0.24.0",
+]
+
+[project.optional-dependencies]
+build = [
+  "scikit-build-core",
+  "cmake",
+  "ninja",
+]
